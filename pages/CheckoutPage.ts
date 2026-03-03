@@ -10,6 +10,7 @@ export class CheckoutPage extends BasePage {
   readonly backHomeButton: Locator;
   readonly successHeader: Locator;
   readonly errorHeader: Locator;
+  readonly backButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -21,6 +22,7 @@ export class CheckoutPage extends BasePage {
     this.backHomeButton = page.locator('[data-test="back-to-products"]');
     this.successHeader = page.locator('.complete-header');
     this.errorHeader = page.locator('[data-test="error"]');
+    this.backButton = page.locator('[data-test="continue-shopping"]');
     
   }
 
@@ -39,6 +41,9 @@ export class CheckoutPage extends BasePage {
     await this.click(this.backHomeButton);
   }
 
+  async goBack() {
+    await this.click(this.backButton);
+  }
   
 
 
